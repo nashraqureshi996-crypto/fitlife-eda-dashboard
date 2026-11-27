@@ -21,8 +21,7 @@ def load_data(path: str) -> pd.DataFrame:
             df[col] = df[col].fillna(df[col].mode()[0])
     return df
 
-
-csv_path = "health_fitness_dataset.csv"
+csv_path = "health_fitness_dataset.csv" if os.path.exists("health_fitness_dataset.csv") else "sample_fitness.csv"
 
 st.title("FitLife Health & Fitness Dashboard")
 st.write("Interactive analysis of workouts, duration, intensity, calories burned, and health metrics.")
